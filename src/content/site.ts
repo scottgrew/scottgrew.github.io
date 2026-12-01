@@ -54,8 +54,8 @@ export const projects: Project[] = [
     demo: {
       src: "/media/throughline-turn.mp4",
       width: 960,
-      height: 518,
-      label: "Tracked cars shown as blue boxes moving through a turn, each with a line ahead of it showing where it is expected to go",
+      height: 540,
+      label: "Tracked cars shown as blue boxes in a lidar scan, each with a line ahead of it showing where it is expected to go and a ring showing how sure that is",
       caption: "Blue boxes are tracked cars. The line in front of each one is where the tracker expects it to go.",
     },
     summary: "A self-driving car's lidar sweeps the street about ten times a second, and each sweep comes back as a new set of boxes: a car here, a person there. Nothing says which box in this sweep is which box from the last one.",
