@@ -91,7 +91,7 @@
       {Master of Science in Computer Science}{}
       \resumeItemListStart
         \resumeItem{Fall 2026 coursework: Analysis of Algorithms, Principles of Programming Design}
-        \resumeItem{Spring 2027 coursework: Robotics, Operating Systems, Machine Learning}
+        \resumeItem{Spring 2027 coursework: Operating Systems, Machine Learning}
       \resumeItemListEnd
     \resumeSubheading
       {Orange Coast College}{2025 -- 2026}
@@ -118,16 +118,11 @@
         \resumeItem{Seeded the decoder with 54 k-means endpoint clusters per object type, giving each output path a distinct maneuver to start from}
       \resumeItemListEnd
     \resumeProjectHeading
-      {\textbf{Showdown: Poker Strategy Solver} $|$ \emph{C++}}{}
+      {\textbf{Go1 Walking MPC: Quadruped Robot Controller} $|$ \emph{C++, MuJoCo, Eigen}}{}
       \resumeItemListStart
-        \resumeItem{Trained a strategy for Rhode Island Hold'em, a two-player poker benchmark, with Monte Carlo counterfactual regret minimization on lock-free shared tables, running 10$\times$ faster on 16 threads than on one}
-        \resumeItem{Wrote a best-response evaluator over the full game tree to compute exploitability, showing that even a perfect opponent wins under 1\% of the minimum bet per hand}
-      \resumeItemListEnd
-    \resumeProjectHeading
-      {\textbf{Concord: Raft Consensus} $|$ \emph{Go}}{}
-      \resumeItemListStart
-        \resumeItem{Implemented Raft leader election and log replication, then added crash recovery and log compaction}
-        \resumeItem{Passed all 28 tests in MIT 6.5840's Raft suite, including crash and partition tests, with Go's race detector on}
+        \resumeItem{Built a real-time controller from a 2025 whole-body MPC paper that walks a simulated Unitree Go1 quadruped 4\,m to a target in about 9\,s}
+        \resumeItem{Planned the 12 joints' motion 0.35\,s ahead with iLQR about 55 times a second, on a thread separate from the controller issuing joint commands 333 times a second}
+        \resumeItem{Simulated each candidate plan's foot contacts in MuJoCo, and matched the paper authors' code on 20 plans in a row}
       \resumeItemListEnd
     \vspace{-4pt}
   \resumeSubHeadingListEnd
@@ -135,9 +130,9 @@
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Languages}{: Bash, C++, Go, Java, Python} \\
+     \textbf{Languages}{: Bash, C++, Java, Python} \\
      \textbf{Libraries \& Frameworks}{: Eigen, Next.js, NumPy, pandas, PyArrow, pytest, PyTorch} \\
-     \textbf{Tools \& Platforms}{: CMake, Docker, Foxglove, Git, Hugging Face, Kaggle, Linux, MongoDB, Protocol Buffers} \\
+     \textbf{Tools \& Platforms}{: CMake, Docker, Foxglove, Git, Hugging Face, Kaggle, Linux, MongoDB, MuJoCo, Protocol Buffers} \\
      \textbf{AI Tools}{: AI coding agents, Multi-agent orchestration}
     }\vspace{-6pt}}
  \end{itemize}
