@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const PAGES = ["/", "/projects/", "/throughline/", "/motionnet/", "/glidepath/", "/showdown/", "/about/", "/cv/", "/contact/"];
+const PAGES = ["/", "/projects/", "/throughline/", "/motionnet/", "/go1/", "/glidepath/", "/showdown/", "/about/", "/cv/", "/contact/"];
 const WIDTHS = [375, 768, 1280, 1920];
 const SHOTS = process.env.SHOT_DIR;
 
@@ -87,6 +87,7 @@ test("the projects page lists every project and opens each one", async ({ page }
   for (const [name, path] of [
     ["Throughline", /\/throughline\/$/],
     ["MotionNet", /\/motionnet\/$/],
+    ["Go1 Walking MPC", /\/go1\/$/],
     ["Glidepath", /\/glidepath\/$/],
     ["Showdown", /\/showdown\/$/],
   ] as const) {
@@ -103,14 +104,14 @@ test("the projects page lists every project and opens each one", async ({ page }
 
 test("previous and next walk through the projects", async ({ page }) => {
   await page.goto("/throughline/");
-  for (const name of ["MotionNet", "Glidepath", "Showdown"]) {
+  for (const name of ["MotionNet", "Go1 Walking MPC", "Glidepath", "Showdown"]) {
     await page.getByRole("link", { name: new RegExp(`Next → ${name}`) }).click();
     await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
   }
   await expect(page.getByRole("link", { name: /Next →/ })).toHaveCount(0);
 });
 
-const PROJECT_PAGES = ["/throughline/", "/motionnet/", "/glidepath/", "/showdown/"];
+const PROJECT_PAGES = ["/throughline/", "/motionnet/", "/go1/", "/glidepath/", "/showdown/"];
 
 for (const path of PAGES.slice(1)) {
   const isProject = PROJECT_PAGES.includes(path);
@@ -271,6 +272,12 @@ test("the MotionNet paths give the cursor six futures until the next click", asy
     await page.mouse.click(40, 40);
     await expect(page.locator("canvas[data-egg=futures]")).toHaveCount(0, { timeout: 300 });
   }).toPass();
+});
+
+test("the Go1 demo is a GIF that loads", async ({ page }) => {
+  await page.goto("/go1/");
+  const gif = page.locator("figure img[src$='.gif']");
+  await expect.poll(() => gif.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 });
 
 test("the Throughline and MotionNet demos are looping videos that load", async ({ page }) => {

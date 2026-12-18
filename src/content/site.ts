@@ -75,6 +75,19 @@ export const projects: Project[] = [
     code: `${github}/MotionNet-avPrediction`,
   },
   {
+    slug: "go1",
+    title: "Go1 Walking MPC",
+    demo: {
+      src: "/media/go1-walk.gif",
+      width: 900,
+      height: 506,
+      label: "A grey four-legged robot walking across a grid floor, with an orange box around its trunk and coloured lines ahead of its feet, beside plots of trunk height, distance walked and foot force",
+      caption: "The grey robot is the simulated one. The orange box is where it estimates its trunk is, and the coloured lines are the foot paths it plans.",
+    },
+    summary: "A simulated Unitree Go1 robot dog walks to a target. It replans its next steps about 150 times a second and tracks its own position from its motion sensors, joint angles and foot contacts.",
+    code: `${github}/Go1-Walking-MPC`,
+  },
+  {
     slug: "glidepath",
     title: "Glidepath",
     summary: "Glidepath flies a small plane in a flight simulator by itself, from takeoff to a stop on the runway, including landings in a crosswind. It flies on the position and attitude its own simulated sensors give it.",

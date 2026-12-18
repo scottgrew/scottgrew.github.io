@@ -2,7 +2,8 @@
   margin: 0 0 var(--space-4);
 }
 
-.demo video {
+.demo video,
+.demo img {
   display: block;
   width: 100%;
   height: auto;

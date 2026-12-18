@@ -3,6 +3,7 @@ import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { projects, type Project } from "@/content/site";
 import { GlidepathDiagram } from "./diagrams/GlidepathDiagram";
+import { Go1Diagram } from "./diagrams/Go1Diagram";
 import { MotionNetDiagram } from "./diagrams/MotionNetDiagram";
 import { ShowdownDiagram } from "./diagrams/ShowdownDiagram";
 import { ThroughlineDiagram } from "./diagrams/ThroughlineDiagram";
@@ -16,6 +17,7 @@ import styles from "./ProjectView.module.css";
 const DIAGRAMS: Record<string, React.ComponentType<{ label: string }>> = {
   "/media/diagrams/throughline.svg": ThroughlineDiagram,
   "/media/diagrams/motionnet.svg": MotionNetDiagram,
+  "/media/diagrams/go1.svg": Go1Diagram,
   "/media/diagrams/glidepath.svg": GlidepathDiagram,
   "/media/diagrams/showdown.svg": ShowdownDiagram,
 };
@@ -45,6 +47,10 @@ export function ProjectView({ project, readme }: { project: Project; readme: str
     <Page title={project.title} transitionName={`title-${project.slug}`} motif={<ProjectMotif slug={project.slug} />}>
       {project.demo ? (
         <figure className={styles.demo}>
+          {project.demo.src.endsWith(".gif") ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={project.demo.src} width={project.demo.width} height={project.demo.height} alt={project.demo.label} />
+          ) : (
           <video
             src={project.demo.src}
             width={project.demo.width}
@@ -56,6 +62,7 @@ export function ProjectView({ project, readme }: { project: Project; readme: str
             playsInline
             preload="auto"
           />
+          )}
           <figcaption>{project.demo.caption}</figcaption>
         </figure>
       ) : null}

@@ -5,7 +5,8 @@ import styles from "./ProjectMotif.module.css";
 
 // Throughline's and MotionNet's pages carry a small drawing of their idea next
 // to the title (a lidar sweep, six predicted paths); the projects list shows
-// every project's drawing, Glidepath's approach and Showdown's game tree too.
+// every project's drawing: Go1's steps, Glidepath's approach and Showdown's
+// game tree too.
 
 function LidarSweep() {
   const rings = [22, 44, 66, 88, 110];
@@ -62,6 +63,25 @@ function PathFan() {
   );
 }
 
+function FootSteps() {
+  // A foot's path to the target: one arc per step along the ground; the step
+  // being planned is drawn in the accent.
+  const steps = [16, 62, 108, 154];
+  return (
+    <svg viewBox="0 0 240 150" className={styles.motif} aria-hidden="true" data-motif="steps">
+      <path d="M 0 128 L 240 128" className={styles.faint} />
+      {steps.map((x, i) => (
+        <path
+          key={x}
+          d={`M ${x} 128 Q ${x + 23} 84 ${x + 46} 128`}
+          className={i === steps.length - 1 ? styles.accent : styles.faint}
+        />
+      ))}
+      <circle cx={224} cy={128} r={3} className={styles.dot} />
+    </svg>
+  );
+}
+
 function GlideSlope() {
   // The approach: a 3 degree path down to the runway, a flare, and the
   // rollout along it; the flown path is drawn in the accent.
@@ -107,6 +127,7 @@ function GameTree() {
 export function ProjectDrawing({ slug }: { slug: string }) {
   if (slug === "throughline") return <LidarSweep />;
   if (slug === "motionnet") return <PathFan />;
+  if (slug === "go1") return <FootSteps />;
   if (slug === "glidepath") return <GlideSlope />;
   if (slug === "showdown") return <GameTree />;
   return null;
