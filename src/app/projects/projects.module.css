@@ -27,6 +27,26 @@
   height: 100px;
 }
 
+/* A project's demo clip in the drawing's place, cropped to one shape so the
+   rows line up whatever each clip's own proportions. */
+.clip {
+  width: 200px;
+  aspect-ratio: 16 / 10;
+  position: relative;
+  overflow: hidden;
+  contain: paint;
+  border-radius: 4px;
+}
+
+.clip img,
+.clip video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .title {
   margin: 0 0 var(--space-2);
   font-size: 1.05rem;
@@ -56,5 +76,9 @@
   .card {
     grid-template-columns: 1fr;
     gap: var(--space-2);
+  }
+
+  .clip {
+    width: 100%;
   }
 }
