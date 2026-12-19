@@ -1,6 +1,6 @@
 % Site copy of the master resume with the contact line and links removed.
 % Regenerate from the master; never edit by hand.
-\documentclass[letterpaper,11pt]{article}
+\documentclass[letterpaper,10pt]{article}
 
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
@@ -124,6 +124,13 @@
         \resumeItem{Planned the 12 joints' motion 0.35\,s ahead with iLQR about 55 times a second, on a thread separate from the controller issuing joint commands 333 times a second}
         \resumeItem{Simulated each candidate plan's foot contacts in MuJoCo, and matched the paper authors' code on 20 plans in a row}
       \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{Glidepath: Fixed-Wing Autopilot and Autoland} $|$ \emph{C++, Eigen, JSBSim}}{}
+      \resumeItemListStart
+        \resumeItem{Built flight software that takes off, flies a flight plan, and lands a simulated Cessna 172 by itself, touching down within 1.5\,m of the runway centerline in crosswinds up to 10 knots}
+        \resumeItem{Tracked position and speed with a Kalman filter and attitude with a Mahony filter, from simulated noisy sensors}
+        \resumeItem{Flew the 3\textdegree{} glideslope, flare, and braking to a stop with PI loops that move the controls 40 times a second}
+      \resumeItemListEnd
     \vspace{-4pt}
   \resumeSubHeadingListEnd
 
@@ -132,7 +139,7 @@
     \small{\item{
      \textbf{Languages}{: Bash, C++, Java, Python} \\
      \textbf{Libraries \& Frameworks}{: Eigen, Next.js, NumPy, pandas, PyArrow, pytest, PyTorch} \\
-     \textbf{Tools \& Platforms}{: CMake, Docker, Foxglove, Git, Hugging Face, Kaggle, Linux, MongoDB, MuJoCo, Protocol Buffers} \\
+     \textbf{Tools \& Platforms}{: CMake, Docker, Foxglove, Git, Hugging Face, JSBSim, Kaggle, Linux, MongoDB, MuJoCo, Protocol Buffers} \\
      \textbf{AI Tools}{: AI coding agents, Multi-agent orchestration}
     }\vspace{-6pt}}
  \end{itemize}

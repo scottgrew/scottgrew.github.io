@@ -6,15 +6,15 @@ Closed loop over 287 scenes of 8 s each: the planner drives, and every other roa
 
 | predicted paths from | collisions | at fault | mean progress |
 |---|---|---|---|
-| the recording itself (perfect) | 9 | 1 | 0.90 |
-| MotionNet | 22 | 6 | 0.83 |
-| constant velocity | 20 | 5 | 0.87 |
+| the recording itself (perfect) | 10 | 2 | 0.90 |
+| MotionNet | 24 | 3 | 0.82 |
+| constant velocity | 20 | 4 | 0.87 |
 
 A collision is at fault when the planner's car runs into another road user with its front or side, or into one that is standing still. The rest are contacts from behind or while the planner's car is stopped; replayed road users cannot react to it. Progress is the share of the human driver's distance that the planner's car covers, over the 224 scenes where the human moved at least 1 m.
 
-In every row the car runs 1 red light and leaves the road in 4 or 5 scenes. One planning cycle takes 0.7 ms at the median and 2.3 ms at the 99th percentile on a laptop.
+In every row the car runs 1 red light and leaves the road in 4 scenes. One planning cycle takes 0.3 ms at the median and 0.8 ms at the 99th percentile on a laptop.
 
-MotionNet's predictions do no better here than assuming everyone keeps their current velocity. With either, most collisions are contacts from behind: 13 of 22 and 12 of 20, against 5 of 9 with perfect predictions.
+MotionNet's predictions do no better here than assuming everyone keeps their current velocity. With either, most collisions are contacts from behind: 16 of 24 and 11 of 20, against 4 of 10 with perfect predictions.
 
 ## Method
 
@@ -30,15 +30,15 @@ Each predicted path of each road user is projected onto the reference line as a 
 
 ### Speed
 
-The speed plan is one or two polynomial segments in time. The search tries 7 end speeds and 8 durations for cruising, plus targets that follow the car ahead, and drops every candidate that enters a blocked stretch, comes within 2 m of another road user, or brakes harder than 8 m/s². The cheapest remaining candidate wins, by a cost on speed below the limit, acceleration, jerk and closeness to the car ahead. When nothing is feasible the plan is a full stop.
+The speed plan is one polynomial in time. The search tries 7 end speeds and 8 durations for cruising, plus targets that follow the car ahead, and drops every candidate that enters a blocked stretch, comes within 2 m of another road user, or brakes harder than 8 m/s². The cheapest remaining candidate wins, by a cost on speed below the limit, acceleration, jerk and closeness to the car ahead. When nothing is feasible the plan is a full stop.
 
 ### Sideways shift
 
-The same search runs for 7 end offsets from the lane centre, up to 1.5 m either side, each over two lengths. Offsets that put the same boxes in the corridor share one speed plan. A shift costs by its size and its sideways acceleration, and leaving the road costs by how early it happens.
+The same search runs for 7 end offsets from the lane centre, up to 1.5 m either side, each over two lengths. Offsets that put the same boxes in the corridor share one speed plan. A shift costs by its size, is dropped when its sideways acceleration would pass 3 m/s², and leaving the road costs by how early it happens.
 
 ### Closing the loop
 
-Each cycle continues the previous plan's speed, acceleration, path and route instead of starting from the measured state. Before this the car pulled away at 0.05 m/s² because every cycle restarted from a lagging acceleration; with it, collisions with perfect predictions fell from 56 to 9.
+Each cycle continues the previous plan's speed, acceleration, path and route instead of starting from the measured state. Before this the car pulled away at 0.05 m/s² because every cycle restarted from a lagging acceleration. Without it the car collides in 57 of the 287 scenes with perfect predictions; with it, in 10.
 
 ## Limitations
 
