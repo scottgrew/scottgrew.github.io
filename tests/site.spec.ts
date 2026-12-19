@@ -274,17 +274,17 @@ test("the MotionNet paths give the cursor six futures until the next click", asy
   }).toPass();
 });
 
-test("the Go1 demo is a GIF that loads", async ({ page }) => {
-  await page.goto("/go1/");
-  const gif = page.locator("figure img[src$='.gif']");
-  await expect.poll(() => gif.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+test("the MotionNet and Go1 demos are GIFs that load", async ({ page }) => {
+  for (const slug of ["motionnet", "go1"]) {
+    await page.goto(`/${slug}/`);
+    const gif = page.locator("figure img[src$='.gif']");
+    await expect.poll(() => gif.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
 });
 
-test("the Throughline and MotionNet demos are looping videos that load", async ({ page }) => {
-  for (const slug of ["throughline", "motionnet"]) {
-    await page.goto(`/${slug}/`);
-    const video = page.locator("figure video");
-    await expect(video).toHaveAttribute("loop", "");
-    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.videoWidth)).toBeGreaterThan(0);
-  }
+test("the Throughline demo is a looping video that loads", async ({ page }) => {
+  await page.goto("/throughline/");
+  const video = page.locator("figure video");
+  await expect(video).toHaveAttribute("loop", "");
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.videoWidth)).toBeGreaterThan(0);
 });
