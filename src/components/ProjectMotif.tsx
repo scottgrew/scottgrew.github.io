@@ -82,6 +82,21 @@ function FootSteps() {
   );
 }
 
+function LaneShift() {
+  // A lane with a parked car in it: the planned path shifts sideways around
+  // the car and returns to the centre, drawn in the accent.
+  return (
+    <svg viewBox="0 0 240 150" className={styles.motif} aria-hidden="true" data-motif="laneshift">
+      <path d="M 0 48 L 240 48" className={styles.faint} />
+      <path d="M 0 112 L 240 112" className={styles.faint} />
+      <path d="M 0 80 L 240 80" className={styles.faint} strokeDasharray="4 4" />
+      <rect x={104} y={84} width={44} height={20} className={styles.node} />
+      <path d="M 12 96 L 52 96 C 84 96 84 64 126 64 C 168 64 168 96 200 96 L 228 96" className={styles.accent} />
+      <circle cx={12} cy={96} r={3} className={styles.dot} />
+    </svg>
+  );
+}
+
 function GlideSlope() {
   // The approach: a 3 degree path down to the runway, a flare, and the
   // rollout along it; the flown path is drawn in the accent.
@@ -127,6 +142,7 @@ function GameTree() {
 export function ProjectDrawing({ slug }: { slug: string }) {
   if (slug === "throughline") return <LidarSweep />;
   if (slug === "motionnet") return <PathFan />;
+  if (slug === "planner") return <LaneShift />;
   if (slug === "go1") return <FootSteps />;
   if (slug === "glidepath") return <GlideSlope />;
   if (slug === "showdown") return <GameTree />;

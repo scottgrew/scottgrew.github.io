@@ -75,6 +75,19 @@ export const projects: Project[] = [
     code: `${github}/MotionNet-avPrediction`,
   },
   {
+    slug: "planner",
+    title: "Lattice Planner",
+    demo: {
+      src: "/media/planner-drive.gif",
+      width: 900,
+      height: 473,
+      label: "A green car turning through a junction among blue cars, followed from behind, beside a plot of its speed against the human driver's",
+      caption: "Green is the planner's car and the path it drove. Purple is what the human driver did in the recording. Blue boxes are the other road users.",
+    },
+    summary: "Lattice Planner drives a car through recorded street scenes. Every tenth of a second it plans the next eight seconds: which lanes to follow, how fast to go around the other road users, and when to shift sideways past something in the lane.",
+    code: `${github}/Lattice-Planner`,
+  },
+  {
     slug: "go1",
     title: "Go1 Walking MPC",
     demo: {

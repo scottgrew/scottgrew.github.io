@@ -5,6 +5,7 @@ import { projects, type Project } from "@/content/site";
 import { GlidepathDiagram } from "./diagrams/GlidepathDiagram";
 import { Go1Diagram } from "./diagrams/Go1Diagram";
 import { MotionNetDiagram } from "./diagrams/MotionNetDiagram";
+import { PlannerDiagram } from "./diagrams/PlannerDiagram";
 import { ShowdownDiagram } from "./diagrams/ShowdownDiagram";
 import { ThroughlineDiagram } from "./diagrams/ThroughlineDiagram";
 import { Page } from "./Page";
@@ -17,6 +18,7 @@ import styles from "./ProjectView.module.css";
 const DIAGRAMS: Record<string, React.ComponentType<{ label: string }>> = {
   "/media/diagrams/throughline.svg": ThroughlineDiagram,
   "/media/diagrams/motionnet.svg": MotionNetDiagram,
+  "/media/diagrams/planner.svg": PlannerDiagram,
   "/media/diagrams/go1.svg": Go1Diagram,
   "/media/diagrams/glidepath.svg": GlidepathDiagram,
   "/media/diagrams/showdown.svg": ShowdownDiagram,
