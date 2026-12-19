@@ -90,6 +90,13 @@ export const projects: Project[] = [
   {
     slug: "glidepath",
     title: "Glidepath",
+    demo: {
+      src: "/media/glidepath-landing.gif",
+      width: 900,
+      height: 506,
+      label: "A small high-wing aircraft seen from behind as it descends to a runway and stops, with an arrow showing wind from the left, beside plots of height, airspeed and distance from the centerline",
+      caption: "The landing in a 10 knot crosswind, at twice real speed. The orange line is the path flown and the green arrow is the wind.",
+    },
     summary: "Glidepath flies a small plane in a flight simulator by itself, from takeoff to a stop on the runway, including landings in a crosswind. It flies on the position and attitude its own simulated sensors give it.",
     code: `${github}/glidepath`,
   },

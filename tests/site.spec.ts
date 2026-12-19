@@ -274,8 +274,8 @@ test("the MotionNet paths give the cursor six futures until the next click", asy
   }).toPass();
 });
 
-test("the MotionNet and Go1 demos are GIFs that load", async ({ page }) => {
-  for (const slug of ["motionnet", "go1"]) {
+test("the MotionNet, Go1 and Glidepath demos are GIFs that load", async ({ page }) => {
+  for (const slug of ["motionnet", "go1", "glidepath"]) {
     await page.goto(`/${slug}/`);
     const gif = page.locator("figure img[src$='.gif']");
     await expect.poll(() => gif.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

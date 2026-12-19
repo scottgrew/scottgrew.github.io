@@ -32,7 +32,7 @@ export function GlidepathDiagram({ label }: { label: string }) {
         <Edge d="M 320 416 L 320 448" marker={ARROW} />
         <Node x={320} y={450} w={250} lines={["Guidance and landing", "approach, flare, de-crab,", "takeoff"]} />
         <Edge d="M 320 526 L 320 558" marker={ARROW} />
-        <Node x={320} y={560} w={250} lines={["Autopilot", "PID loops to elevator,", "aileron, rudder, throttle"]} />
+        <Node x={320} y={560} w={250} lines={["Autopilot", "PI loops to elevator,", "aileron, rudder, throttle"]} />
 
         {/* The commands fly the aircraft, whose sensors feed the next cycle. */}
         <Edge d="M 445 598 L 662 598 L 662 29 L 432 29" marker={ARROW_ACCENT} accent />
