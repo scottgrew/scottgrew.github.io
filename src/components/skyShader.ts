@@ -2,7 +2,7 @@
 //
 // BAKE runs once, at the photo's own resolution, when the image loads. It
 // writes a texture whose RGB is the photo with the static landscape drawn on
-// the rock (topographic contours and the gradient-descent path) and whose
+// the rock (topographic contours) and whose
 // alpha is the motion mask: 1 where the sky and mist may move, 0 on rock.
 //
 // SKY runs every frame and reads only that baked texture: clouds and mist
@@ -63,7 +63,6 @@ export const BAKE_SHADER = `${COMMON}
 uniform sampler2D u_image;
 uniform vec2 u_imageSize;
 uniform vec4 u_ridge[6];   // RIDGE packed four to a vector (21 used)
-uniform vec4 u_paths[8];   // the descent's 16 steps, two points per vector
 
 const float CONTOURS_PER_UNIT = 5.5;
 
@@ -74,12 +73,7 @@ float pick4(vec4 v, int c) {
   return c == 0 ? v.x : c == 1 ? v.y : c == 2 ? v.z : v.w;
 }
 
-vec2 pick2(vec4 v, int c) {
-  return c == 0 ? v.xy : v.zw;
-}
-
 #define RIDGE_VALUE(k) pick4(u_ridge[(k) / 4], (k) - ((k) / 4) * 4)
-#define PATH_POINT(j) pick2(u_paths[(j) / 2], (j) - ((j) / 2) * 2)
 
 float ridgeAt(float x) {
   float r = u_ridge[0].x;
@@ -105,7 +99,7 @@ float motionMask(vec2 uv, vec3 still) {
 
 // The rock as a loss surface: height falls with distance below the ridgeline
 // and rises with blurred brightness, so contours bend around snowfields and
-// gullies. terrain.ts runs gradient descent on the same function.
+// gullies.
 float blurredLuminance(vec2 uv) {
   vec2 o = vec2(0.02, 0.03);
   return (luminance(texture2D(u_image, uv).rgb) * 2.0
@@ -117,14 +111,6 @@ float blurredLuminance(vec2 uv) {
 
 float height(vec2 uv) {
   return -(uv.y - ridgeAt(clamp(uv.x, 0.0, 1.0))) * 3.0 + blurredLuminance(uv) * 2.0;
-}
-
-// Distance in image pixels from p to the segment a–b.
-float segmentDistance(vec2 p, vec2 a, vec2 b) {
-  vec2 pa = (p - a) * u_imageSize;
-  vec2 ba = (b - a) * u_imageSize;
-  float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 1.0);
-  return length(pa - ba * h);
 }
 
 void main() {
@@ -146,18 +132,6 @@ void main() {
     float f = abs(fract(c + 0.5) - 0.5);
     float line = 1.0 - smoothstep(w * 0.6, w * 1.6 + 1e-4, f);
     color = mix(color, vec3(1.0), line * 0.2 * rock);
-
-    // The descent down the right-hand mountain, with a dot at each step.
-    vec3 accent = vec3(0.949, 0.604, 0.29);
-    float d = 1e5;
-    float dot_ = 1e5;
-    for (int s = 0; s < 15; s++) {
-      vec2 a = PATH_POINT(s);
-      d = min(d, segmentDistance(uv, a, PATH_POINT(s + 1)));
-      dot_ = min(dot_, length((uv - a) * u_imageSize));
-    }
-    color = mix(color, accent, (1.0 - smoothstep(1.0, 2.2, d)) * 0.9 * rock);
-    color = mix(color, accent, (1.0 - smoothstep(2.5, 4.0, dot_)) * 0.9 * rock);
   }
   gl_FragColor = vec4(color, m);
 }

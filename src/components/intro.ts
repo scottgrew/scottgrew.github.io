@@ -1,7 +1,7 @@
 // The home page opens with overlapping hand-offs: the sky appears sharp and
 // the column builds as soon as it is ready; the name's scan starts about
-// 0.35 s later, once its box is there, and resolves the name. The contours and the
-// descent path are static parts of the landscape. Steps signal each other
+// 0.35 s later, once its box is there, and resolves the name. The contours
+// are a static part of the landscape. Steps signal each other
 // through window events, with a flag left behind so a late listener still
 // hears them. Any input skips to the finished state, and the opening plays
 // once per visit.

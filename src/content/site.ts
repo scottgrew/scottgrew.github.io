@@ -42,7 +42,7 @@ export const about = {
   // Exported at 256px on purpose: shown small, never enlargeable.
   portrait: { src: "/media/headshot.jpg", alt: "Scott Grew" },
   body: [
-    "I'm Scott, a master's student in computer science at USC. My interests span machine learning, robotics, and control theory. The problems I like most draw on all three, like perception, state estimation, and decision-making under uncertainty. Currently, I'm most excited about autonomous vehicles.",
+    "I'm a master's student in computer science at USC. Most of my time goes to software that lets machines move on their own, which means reading their sensors, keeping track of what's around them and working out what to do next. The work pulls together machine learning, robotics and control theory, and lately most of it has been about driving.",
   ],
 };
 

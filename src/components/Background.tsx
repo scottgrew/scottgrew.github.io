@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SKY_RESOLVING, signal } from "./intro";
 import { BAKE_SHADER, RIDGE, SKY_SHADER, VERTEX_SHADER } from "./skyShader";
-import { descendMountain, packRidge } from "./terrain";
+import { packRidge } from "./terrain";
 import styles from "./Background.module.css";
 
 const IMAGE_SRC = "/media/background.jpg";
@@ -275,7 +275,7 @@ export function Background() {
       poolTimer = window.setTimeout(advance, STEP_MS);
     };
 
-    // Bakes the static landscape once: photo, contours and descent path in
+    // Bakes the static landscape once: photo and contours in
     // RGB, the motion mask in alpha, at the photo's own resolution.
     const bakeScene = (image: HTMLImageElement) => {
       const photo = linearTexture(gl);
@@ -296,7 +296,6 @@ export function Background() {
       gl.uniform1i(gl.getUniformLocation(bake, "u_image"), 0);
       gl.uniform2f(gl.getUniformLocation(bake, "u_imageSize"), image.naturalWidth, image.naturalHeight);
       gl.uniform4fv(gl.getUniformLocation(bake, "u_ridge"), packRidge(RIDGE));
-      gl.uniform4fv(gl.getUniformLocation(bake, "u_paths"), descendMountain(image));
       gl.viewport(0, 0, image.naturalWidth, image.naturalHeight);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
