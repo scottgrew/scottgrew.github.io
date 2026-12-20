@@ -19,12 +19,12 @@ void main() {
 }
 `;
 
-// Ridgeline of moab.jpg, traced by eye: the image-space height
+// Ridgeline of moab-landscape.jpg, traced by eye: the image-space height
 // (0 = top, 1 = bottom) of the mountain silhouette at x = 0, 0.05, …, 1.
 // Above it is sky and cloud; below it is rock, snow and valley.
 export const RIDGE = [
-  0.326, 0.322, 0.329, 0.352, 0.350, 0.370, 0.339, 0.333, 0.322, 0.370, 0.394, 0.376,
-  0.376, 0.366, 0.335, 0.278, 0.294, 0.294, 0.306, 0.300, 0.283,
+  0.331, 0.327, 0.334, 0.357, 0.355, 0.376, 0.344, 0.338, 0.327, 0.376, 0.400, 0.382,
+  0.382, 0.372, 0.340, 0.282, 0.298, 0.298, 0.311, 0.305, 0.287,
 ];
 
 const COMMON = `
@@ -136,7 +136,7 @@ void main() {
 export const SKY_SHADER = `${COMMON}
 uniform sampler2D u_scene;   // the baked texture: landscape RGB, motion mask in alpha
 uniform vec2 u_resolution;   // canvas size in pixels
-uniform vec2 u_imageSize;    // moab.jpg size in pixels
+uniform vec2 u_imageSize;    // moab-landscape.jpg size in pixels
 uniform float u_time;        // seconds since start; frozen for reduced motion
 uniform float u_pixel;       // block size of the pooled resolve; 1 is sharp
 uniform float u_feature;     // 1 shows the Sobel feature map

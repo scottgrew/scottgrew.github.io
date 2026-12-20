@@ -16,7 +16,7 @@
 }
 
 .wrap[data-renderer="still"] {
-  background-image: url("/media/moab.jpg");
+  background-image: url("/media/moab-landscape.jpg");
 }
 
 .canvas {

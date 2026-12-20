@@ -6,7 +6,7 @@ import { BAKE_SHADER, RIDGE, SKY_SHADER, VERTEX_SHADER } from "./skyShader";
 import { packRidge } from "./terrain";
 import styles from "./Background.module.css";
 
-const IMAGE_SRC = "/media/moab.jpg";
+const IMAGE_SRC = "/media/moab-landscape.jpg";
 
 const KONAMI = [
   "arrowup", "arrowup", "arrowdown", "arrowdown",
