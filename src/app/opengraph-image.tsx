@@ -10,7 +10,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
-  const bgPath = path.join(process.cwd(), "public/media/background.jpg");
+  const bgPath = path.join(process.cwd(), "public/media/moab.jpg");
   const bg = await readFile(bgPath);
   const bgData = `data:image/jpeg;base64,${bg.toString("base64")}`;
 

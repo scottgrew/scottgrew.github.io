@@ -6,7 +6,7 @@ import { BAKE_SHADER, RIDGE, SKY_SHADER, VERTEX_SHADER } from "./skyShader";
 import { packRidge } from "./terrain";
 import styles from "./Background.module.css";
 
-const IMAGE_SRC = "/media/background.jpg";
+const IMAGE_SRC = "/media/moab.jpg";
 
 const KONAMI = [
   "arrowup", "arrowup", "arrowdown", "arrowdown",
@@ -35,19 +35,19 @@ const FEATURE_RESOLUTION = 0.5;
 const DRIFT_PERIOD_S = 30;
 
 // The sky's colour grade through the day, by the visitor's local hour:
-// [hour, red, green, blue, night]. The photo was shot at dusk, so it shows
-// as shot only around sunset; by day it is lifted and cooled toward daylight,
-// at dawn it is cool, and at night it is deep blue with stars. Linear in between.
+// [hour, red, green, blue, night]. The photo was shot in daylight, so it shows
+// as shot through the day, warms toward sunset and is deep blue with stars at
+// night. Linear in between.
 const DAY = [
-  [0, 0.5, 0.58, 0.85, 1],
-  [5, 0.55, 0.62, 0.85, 0.9],
-  [6.5, 0.9, 0.95, 1.12, 0],
-  [9, 1.15, 1.27, 1.5, 0],
-  [15.5, 1.15, 1.27, 1.5, 0],
-  [17.5, 1, 1, 1, 0],
-  [19.5, 0.85, 0.78, 0.86, 0.25],
-  [21, 0.5, 0.58, 0.85, 1],
-  [24, 0.5, 0.58, 0.85, 1],
+  [0, 0.4, 0.48, 0.75, 1],
+  [5, 0.45, 0.52, 0.75, 0.9],
+  [6.5, 0.85, 0.85, 0.95, 0],
+  [9, 1, 1, 1, 0],
+  [16, 1, 1, 1, 0],
+  [18, 1.05, 0.88, 0.8, 0],
+  [19.5, 0.75, 0.66, 0.78, 0.25],
+  [21, 0.4, 0.48, 0.75, 1],
+  [24, 0.4, 0.48, 0.75, 1],
 ];
 
 function skyAtHour(hour: number) {

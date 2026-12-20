@@ -19,12 +19,12 @@ void main() {
 }
 `;
 
-// Ridgeline of background.jpg, traced by eye: the image-space height
+// Ridgeline of moab.jpg, traced by eye: the image-space height
 // (0 = top, 1 = bottom) of the mountain silhouette at x = 0, 0.05, …, 1.
 // Above it is sky and cloud; below it is rock, snow and valley.
 export const RIDGE = [
-  0.507, 0.5, 0.49, 0.48, 0.48, 0.5, 0.475, 0.445, 0.435, 0.445, 0.44, 0.45,
-  0.46, 0.484, 0.49, 0.51, 0.51, 0.495, 0.5, 0.525, 0.56,
+  0.326, 0.322, 0.329, 0.352, 0.350, 0.370, 0.339, 0.333, 0.322, 0.370, 0.394, 0.376,
+  0.376, 0.366, 0.335, 0.278, 0.294, 0.294, 0.306, 0.300, 0.283,
 ];
 
 const COMMON = `
@@ -86,15 +86,11 @@ float ridgeAt(float x) {
   return r;
 }
 
-// How much a point may move: 1 in the sky above the ridgeline (fading out
-// just above it, so snow edges never smear), 1 in the bright valley mist,
-// and a little in the warm haze along the bottom.
-float motionMask(vec2 uv, vec3 still) {
+// How much a point may move: 1 in the sky above the ridgeline, fading out
+// just above it so the peaks never smear, and 0 on everything below.
+float motionMask(vec2 uv) {
   float ridge = ridgeAt(clamp(uv.x, 0.0, 1.0));
-  float sky = 1.0 - smoothstep(ridge - 0.035, ridge - 0.006, uv.y);
-  float mist = smoothstep(0.63, 0.68, uv.y) * smoothstep(0.42, 0.66, luminance(still));
-  float haze = smoothstep(0.84, 0.96, uv.y) * 0.75;
-  return clamp(max(sky, max(mist, haze)), 0.0, 1.0);
+  return 1.0 - smoothstep(ridge - 0.035, ridge - 0.006, uv.y);
 }
 
 // The rock as a loss surface: height falls with distance below the ridgeline
@@ -118,7 +114,7 @@ void main() {
   // how the photo texture is sampled.
   vec2 uv = gl_FragCoord.xy / u_imageSize;
   vec3 color = texture2D(u_image, uv).rgb;
-  float m = motionMask(uv, color);
+  float m = motionMask(uv);
   float ridge = ridgeAt(clamp(uv.x, 0.0, 1.0));
   float rock = smoothstep(ridge - 0.004, ridge + 0.012, uv.y) * (1.0 - m) * (1.0 - smoothstep(0.86, 0.93, uv.y));
 
@@ -140,7 +136,7 @@ void main() {
 export const SKY_SHADER = `${COMMON}
 uniform sampler2D u_scene;   // the baked texture: landscape RGB, motion mask in alpha
 uniform vec2 u_resolution;   // canvas size in pixels
-uniform vec2 u_imageSize;    // background.jpg size in pixels
+uniform vec2 u_imageSize;    // moab.jpg size in pixels
 uniform float u_time;        // seconds since start; frozen for reduced motion
 uniform float u_pixel;       // block size of the pooled resolve; 1 is sharp
 uniform float u_feature;     // 1 shows the Sobel feature map

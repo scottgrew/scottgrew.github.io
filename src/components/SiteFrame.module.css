@@ -14,7 +14,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(12, 14, 18, 0.58);
+  background: rgba(12, 14, 18, 0.66);
   opacity: 0;
   transition: opacity 700ms ease;
 }
@@ -76,14 +76,14 @@
   border-bottom: 1px solid var(--rule);
 }
 
-/* A soft dark haze behind the name, so the point cloud holds its contrast
-   against the snow without hiding the mountain. */
-.box::before {
+/* A soft dark haze behind the whole column, name to links, so every word
+   holds its contrast on bright rock while the photo stays clear around it. */
+.column::before {
   content: "";
   position: absolute;
-  inset: -1.5rem -4rem;
+  inset: -7rem -16rem;
   z-index: -1;
-  background: radial-gradient(ellipse at center, rgba(10, 12, 15, 0.55) 0%, rgba(10, 12, 15, 0.3) 45%, rgba(10, 12, 15, 0) 72%);
+  background: radial-gradient(ellipse closest-side, rgba(10, 12, 15, 0.74) 0%, rgba(10, 12, 15, 0.68) 45%, rgba(10, 12, 15, 0.34) 75%, rgba(10, 12, 15, 0) 100%);
   pointer-events: none;
 }
 
@@ -102,11 +102,11 @@
 .subtitle {
   margin: 0;
   font-size: clamp(0.68rem, 0.6rem + 0.25vw, 0.8rem);
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.22em;
   line-height: 2;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--text);
 }
 
 /* Shared-edge buttons: every link draws all four borders, and the negative
@@ -129,10 +129,10 @@
   color: var(--text);
   text-decoration: none;
   text-transform: uppercase;
-  font-size: 0.78rem;
-  font-weight: 400;
+  font-size: 0.8rem;
+  font-weight: 500;
   letter-spacing: 0.2em;
-  background: rgba(12, 14, 18, 0.18);
+  background: rgba(12, 14, 18, 0.5);
   transition: background-color 200ms ease;
 }
 
@@ -208,10 +208,11 @@
 }
 
 .socials a {
-  color: rgba(255, 255, 255, 0.7);
+  color: var(--text);
   text-decoration: none;
   text-transform: uppercase;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 500;
   letter-spacing: 0.22em;
   padding: 0.75rem 0.25rem;
   transition: color 200ms ease;
