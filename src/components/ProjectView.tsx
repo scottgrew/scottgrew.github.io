@@ -9,7 +9,8 @@ import { PlannerDiagram } from "./diagrams/PlannerDiagram";
 import { ShowdownDiagram } from "./diagrams/ShowdownDiagram";
 import { ThroughlineDiagram } from "./diagrams/ThroughlineDiagram";
 import { Page } from "./Page";
-import { ProjectMotif } from "./ProjectMotif";
+// Symbols are switched off for now.
+// import { ProjectMotif } from "./ProjectMotif";
 import styles from "./ProjectView.module.css";
 
 // The READMEs keep their exported diagram images (they render on GitHub);
@@ -46,7 +47,7 @@ export function ProjectView({ project, readme }: { project: Project; readme: str
   const next = projects[index + 1];
 
   return (
-    <Page title={project.title} transitionName={`title-${project.slug}`} motif={<ProjectMotif slug={project.slug} />}>
+    <Page title={project.title} transitionName={`title-${project.slug}`} /* motif={<ProjectMotif slug={project.slug} />} */>
       {project.demo ? (
         <figure className={styles.demo}>
           {project.demo.src.endsWith(".gif") ? (

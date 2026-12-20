@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { Page } from "@/components/Page";
-import { ProjectDrawing } from "@/components/ProjectMotif";
+// Symbols are switched off for now.
+// import { ProjectDrawing } from "@/components/ProjectMotif";
 import { projects, projectsPage } from "@/content/site";
 import { buildMetadata } from "@/lib/metadata";
 import styles from "./projects.module.css";
 
 export const metadata = buildMetadata(projectsPage.title, projectsPage.description, "/projects/");
 
-// One row per project: its demo clip, or its drawing when it has no clip.
+// One row per project: its demo clip, or an empty slot when it has no clip.
 // Each row's title carries the view-transition name of
 // that project page's title, so it grows into the page when opened.
 export default function ProjectsPage() {
@@ -28,7 +29,7 @@ export default function ProjectsPage() {
                 </div>
               ) : (
                 <div className={styles.drawing} aria-hidden="true">
-                  <ProjectDrawing slug={project.slug} />
+                  {/* <ProjectDrawing slug={project.slug} /> */}
                 </div>
               )}
               <div>
