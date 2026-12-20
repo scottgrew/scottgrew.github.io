@@ -116,7 +116,7 @@ export const projects: Project[] = [
     slug: "showdown",
     title: "Showdown",
     demo: {
-      src: "/media/showdown-strategy.gif",
+      src: "/media/showdown-flop-strategy.gif",
       width: 1280,
       height: 660,
       label: "Two grids of the solver's card against the flop card. Every cell starts split evenly between its actions and settles as training runs: check or bet when first to act, and fold, call or raise when facing a bet",
