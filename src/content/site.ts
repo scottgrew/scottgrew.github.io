@@ -118,9 +118,9 @@ export const projects: Project[] = [
     demo: {
       src: "/media/showdown-strategy.gif",
       width: 1280,
-      height: 520,
-      label: "Three grids of the solver's card against the flop card, shading in from an even grey as training runs: how often it bets when first to act, and how often it folds or raises when facing a bet",
-      caption: "The strategy forming over 409.6 million hands of self-play. Each cell is one of its cards against one flop card, and brighter means it takes that action more often.",
+      height: 660,
+      label: "Two grids of the solver's card against the flop card. Every cell starts split evenly between its actions and settles as training runs: check or bet when first to act, and fold, call or raise when facing a bet",
+      caption: "The strategy forming over 409.6 million hands of self-play. Each cell is one of its cards against one flop card, split by how often it takes each action: blue folds, green checks or calls, red bets or raises.",
     },
     summary: "Showdown learns to play Rhode Island Hold'em, a two-player poker game, by playing against itself. Even a perfect opponent wins under 1% of the minimum bet per hand against the strategy it learns.",
     code: `${github}/Showdown-Rhode-Island-Solver`,
