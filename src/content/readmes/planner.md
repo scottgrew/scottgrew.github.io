@@ -6,9 +6,9 @@ Closed loop over 287 scenes of 8 s each: the planner drives, and every other roa
 
 | predicted paths from | collisions | at fault | mean progress |
 |---|---|---|---|
-| the recording itself (perfect) | 10 | 2 | 0.90 |
-| MotionNet | 24 | 3 | 0.82 |
-| constant velocity | 20 | 4 | 0.87 |
+| the recording itself (perfect) | 10 | 2 | 0.89 |
+| MotionNet | 24 | 3 | 0.81 |
+| constant velocity | 20 | 4 | 0.86 |
 
 A collision is at fault when the planner's car runs into another road user with its front or side, or into one that is standing still. The rest are contacts from behind or while the planner's car is stopped; replayed road users cannot react to it. Progress is the share of the human driver's distance that the planner's car covers, over the 224 scenes where the human moved at least 1 m.
 
