@@ -2,7 +2,7 @@ A C++20 program that learns a strategy for Rhode Island Hold'em, a two-player po
 
 ## Results
 
-Exploitability, the chips per hand a perfect opponent wins against the strategy (0 means it cannot be beaten): 0.094 ± 0.001, under 1% of the minimum bet of 10 chips.
+Exploitability, the chips per hand a perfect opponent wins against the strategy (0 means it cannot be beaten): 0.094 ± 0.001.
 
 Averaged over 5 seeds, each about 5½ minutes of training (409.6M iterations) on 16 threads. The game has 6,632,705 deal nodes.
 
