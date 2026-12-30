@@ -1,9 +1,8 @@
 // The live sky, in two passes for speed.
 //
 // BAKE runs once, at the photo's own resolution, when the image loads. It
-// writes a texture whose RGB is the photo with the static landscape drawn on
-// the rock (topographic contours) and whose
-// alpha is the motion mask: 1 where the sky and mist may move, 0 on rock.
+// writes a texture whose RGB is the photo and whose alpha is the motion mask:
+// 1 where the sky and mist may move, 0 on rock.
 //
 // SKY runs every frame and reads only that baked texture: clouds and mist
 // billow inside the mask, a faint fog slides over them, the warm light
@@ -64,8 +63,6 @@ uniform sampler2D u_image;
 uniform vec2 u_imageSize;
 uniform vec4 u_ridge[6];   // RIDGE packed four to a vector (21 used)
 
-const float CONTOURS_PER_UNIT = 5.5;
-
 // GLSL ES 1.0 only indexes uniform arrays by loop indices and constants, so
 // the array reads are macros expanded inside the loops, and the helpers only
 // pick a component out of a vector they are handed.
@@ -93,43 +90,11 @@ float motionMask(vec2 uv) {
   return 1.0 - smoothstep(ridge - 0.035, ridge - 0.006, uv.y);
 }
 
-// The rock as a loss surface: height falls with distance below the ridgeline
-// and rises with blurred brightness, so contours bend around snowfields and
-// gullies.
-float blurredLuminance(vec2 uv) {
-  vec2 o = vec2(0.02, 0.03);
-  return (luminance(texture2D(u_image, uv).rgb) * 2.0
-        + luminance(texture2D(u_image, uv + vec2(o.x, 0.0)).rgb)
-        + luminance(texture2D(u_image, uv - vec2(o.x, 0.0)).rgb)
-        + luminance(texture2D(u_image, uv + vec2(0.0, o.y)).rgb)
-        + luminance(texture2D(u_image, uv - vec2(0.0, o.y)).rgb)) / 6.0;
-}
-
-float height(vec2 uv) {
-  return -(uv.y - ridgeAt(clamp(uv.x, 0.0, 1.0))) * 3.0 + blurredLuminance(uv) * 2.0;
-}
-
 void main() {
   // One fragment per photo pixel; uv is image space with y down, matching
   // how the photo texture is sampled.
   vec2 uv = gl_FragCoord.xy / u_imageSize;
-  vec3 color = texture2D(u_image, uv).rgb;
-  float m = motionMask(uv);
-  float ridge = ridgeAt(clamp(uv.x, 0.0, 1.0));
-  float rock = smoothstep(ridge - 0.004, ridge + 0.012, uv.y) * (1.0 - m) * (1.0 - smoothstep(0.86, 0.93, uv.y));
-
-  if (rock > 0.001) {
-    // Contours: c changes by w per pixel; a line is drawn where c is within
-    // about one pixel of a whole number.
-    float px = 1.0 / u_imageSize.x;
-    float h = height(uv);
-    float c = h * CONTOURS_PER_UNIT;
-    float w = (abs(height(uv + vec2(px, 0.0)) - h) + abs(height(uv + vec2(0.0, px)) - h)) * CONTOURS_PER_UNIT;
-    float f = abs(fract(c + 0.5) - 0.5);
-    float line = 1.0 - smoothstep(w * 0.6, w * 1.6 + 1e-4, f);
-    color = mix(color, vec3(1.0), line * 0.2 * rock);
-  }
-  gl_FragColor = vec4(color, m);
+  gl_FragColor = vec4(texture2D(u_image, uv).rgb, motionMask(uv));
 }
 `;
 

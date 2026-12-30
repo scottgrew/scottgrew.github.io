@@ -275,8 +275,8 @@ export function Background() {
       poolTimer = window.setTimeout(advance, STEP_MS);
     };
 
-    // Bakes the static landscape once: photo and contours in
-    // RGB, the motion mask in alpha, at the photo's own resolution.
+    // Bakes the static landscape once: photo in RGB, the motion mask in
+    // alpha, at the photo's own resolution.
     const bakeScene = (image: HTMLImageElement) => {
       const photo = linearTexture(gl);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
